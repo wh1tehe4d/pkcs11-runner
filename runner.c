@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const char* attributes = "\n\nattributes(generate, CKO_PRIVATE_KEY, *) = {\n  CKA_DERIVE = true\n  CKA_SIGN = true\n  CKA_SENSITIVE = false\n  CKA_EXTRACTABLE = true\n}\n\nattributes(generate, CKO_SECRET_KEY, *) = {\n  CKA_EXTRACTABLE = true\n  CKA_SENSITIVE = false\n}";
+static const char* attributes = "\n\nattributes(generate, CKO_PRIVATE_KEY, *) = {\n  CKA_DERIVE = true\n  CKA_SIGN = true\n  CKA_SENSITIVE = false\n  CKA_EXTRACTABLE = true\n  CKA_TOKEN = true\n}\n\nattributes(generate, CKO_SECRET_KEY, *) = {\n  CKA_EXTRACTABLE = true\n  CKA_SENSITIVE = false\n  CKA_TOKEN = true\n}\n\nattributes(generate, CKO_PUBLIC_KEY, *) = {\n CKA_TOKEN = true\n}";
 
 void usage(char* this) {
     printf("PKCS11 interface runner for ECTester.\n");
@@ -115,7 +115,7 @@ int main(int argc, void** argv) {
     fwrite(c, n + n2 + 19, 1ul, pkcs11_cfg);
     free(c);
 
-    fwrite(attributes, 231, 1ul, pkcs11_cfg);
+    fwrite(attributes, 334, 1ul, pkcs11_cfg);
     fclose(pkcs11_cfg);
 
     n = strlen(args);
